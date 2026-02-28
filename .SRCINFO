@@ -1,0 +1,19 @@
+pkgbase = qcom-sensinghub
+	pkgdesc = Qualcomm Sensing Hub (QSH) APIs Library
+	pkgver = 1.0.6
+	pkgrel = 1
+	url = https://github.com/qualcomm/sensinghub
+	arch = aarch64
+	license = BSD-3-Clause
+	makedepends = autoconf
+	makedepends = automake
+	makedepends = libtool
+	makedepends = pkgconf
+	makedepends = protobuf
+	makedepends = git
+	depends = protobuf
+	depends = glib2
+	source = qcom-sensinghub::git+https://github.com/qualcomm/sensinghub.git#tag=v1.0.6
+	sha256sums = SKIP
+
+pkgname = qcom-sensinghub

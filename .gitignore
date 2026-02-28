@@ -1,0 +1,6 @@
+/src
+/pkg
+/qcom-sensinghub
+*.zst
+*.gz
+*.zip
