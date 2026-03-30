@@ -1,0 +1,12 @@
+diff --git a/examples/SessionClient/Makefile.am b/examples/SessionClient/Makefile.am
+index b41ae8c..13ca9f2 100644
+--- a/examples/SessionClient/Makefile.am
++++ b/examples/SessionClient/Makefile.am
+@@ -1,6 +1,7 @@
+ # Makefile.am - Automake script for SessionClient
+ 
+ AM_CPPFLAGS = -Werror                           \
++              -Wno-unused-result                \
+               -Wall                             \
+               -fexceptions                      \
+               -I$(top_srcdir)/common/inc/             \

@@ -1,7 +1,7 @@
-# Maintainer: Your Name <your@email.com>
+# Maintainer: Xilin Wu <sophon@radxa.com>
 
 pkgname=qcom-sensinghub
-pkgver=1.0.6
+pkgver=2.0.0
 pkgrel=1
 pkgdesc='Qualcomm Sensing Hub (QSH) APIs Library'
 arch=('aarch64')
@@ -9,8 +9,19 @@ url='https://github.com/qualcomm/sensinghub'
 license=('BSD-3-Clause')
 depends=('protobuf' 'glib2')
 makedepends=('autoconf' 'automake' 'libtool' 'pkgconf' 'protobuf' 'git')
-source=("$pkgname::git+https://github.com/qualcomm/sensinghub.git#tag=v$pkgver")
-sha256sums=('SKIP')
+source=(
+    "$pkgname::git+https://github.com/qualcomm/sensinghub.git#tag=v$pkgver"
+    'protobuf-nodiscard.patch'
+)
+sha256sums=(
+    'SKIP'
+    'e76950878e084df1988674c5bd7de6e058e01d1d699118453a98692b150338d1'
+)
+
+prepare() {
+    cd "$pkgname"
+    patch -Np1 -i "$srcdir/protobuf-nodiscard.patch"
+}
 
 build() {
     cd "$pkgname"
